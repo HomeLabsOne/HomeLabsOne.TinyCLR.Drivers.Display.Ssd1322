@@ -4,7 +4,7 @@ TinyCLR driver for the Solomon Systech SSD1322 256x64 OLED display.
 
 ## Requirements
 
-- .NET and TinyCLR OS 3.0.3.1000
+- .NET and TinyCLR OS 3.0.4.1000
 
 ## Usage
 
@@ -61,4 +61,4 @@ corresponding SSD1322 pins with compatible voltage levels.
 
 ## TinyCLR OS
 
-Designed for embedded development using .NET and TinyCLR OS 3.0.3.1000.
+Designed for embedded development using .NET and TinyCLR OS 3.0.4.1000.

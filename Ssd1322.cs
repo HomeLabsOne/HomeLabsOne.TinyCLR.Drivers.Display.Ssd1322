@@ -189,8 +189,6 @@ namespace HomeLabsOne.TinyCLR.Drivers.Display
 			Send( Command.SetRowAddress, 0, ( byte )( Height - 1 ) );
 			Send( Command.WriteRAM );
 
-			chipSelectPin.Write( GpioPinValue.Low );
-
 			if( transport == null )
 			{
 				dataCommandPin.Write( GpioPinValue.High );
@@ -223,8 +221,6 @@ namespace HomeLabsOne.TinyCLR.Drivers.Display
 					spiDevice.Write( rowBuffer );
 				}
 			}
-
-			chipSelectPin.Write( GpioPinValue.High );
 		}
 
 		/// <summary>
@@ -234,8 +230,6 @@ namespace HomeLabsOne.TinyCLR.Drivers.Display
 		/// <param name="data">The data bytes to send after the command.</param>
 		private void Send( byte command, params byte[] data )
 		{
-			chipSelectPin.Write( GpioPinValue.Low );
-
 			if( transport != null )
 			{
 				transport.WriteCommand( command );
@@ -255,8 +249,6 @@ namespace HomeLabsOne.TinyCLR.Drivers.Display
 				dataCommandPin.Write( GpioPinValue.High );
 				spiDevice.Write( data );
 			}
-
-			chipSelectPin.Write( GpioPinValue.High );
 		}
 
 		/// <summary>
